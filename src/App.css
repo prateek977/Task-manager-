@@ -66,6 +66,8 @@
 }
 
 .progress-ring {
+  width: 80px;
+  height: 80px;
   transform: rotate(-90deg);
 }
 
@@ -181,6 +183,12 @@
 
 /* ── Nav Filters ── */
 .sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-tab-grid {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -364,4 +372,185 @@
   color: var(--text-tertiary);
   max-width: 280px;
   line-height: 1.6;
+}
+
+/* ── Mobile Responsive ── */
+@media (max-width: 640px) {
+  /* Fix scroll — override overflow lock */
+  .app-wrapper {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    overflow-x: hidden;
+  }
+
+  /* Compact sidebar — tight top panel */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 10px 14px;
+    gap: 10px;
+    overflow-y: visible;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .logo-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+
+  .app-title {
+    font-size: 13px;
+  }
+
+  /* Progress: compact horizontal */
+  .sidebar-progress {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .progress-ring-container {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+  }
+
+  .progress-ring {
+    width: 50px;
+    height: 50px;
+  }
+
+  .progress-label {
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .progress-info {
+    text-align: left;
+  }
+
+  .progress-title {
+    font-size: 11px;
+  }
+
+  .progress-sub {
+    font-size: 10px;
+  }
+
+  /* Stats: compact 3 columns */
+  .sidebar-stats {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .sidebar-stats-title {
+    display: none;
+  }
+
+  .stat-row {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 6px;
+    text-align: center;
+  }
+
+  .stat-row-left {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  .stat-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .stat-val {
+    font-size: 14px;
+  }
+
+  /* Filter: compact 3-column grid */
+  .sidebar-nav {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sidebar-nav-title {
+    display: none;
+  }
+
+  .nav-tab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+  }
+
+  .nav-tab {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .nav-tab-count {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .sidebar-footer {
+    justify-content: center;
+  }
+
+  .footer-text {
+    font-size: 10px;
+  }
+
+  /* Main content — scrolls freely */
+  .main-content {
+    height: auto;
+    flex: unset;
+    overflow: visible;
+  }
+
+  .topbar {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .topbar-left h2 {
+    font-size: 15px;
+  }
+
+  .app-date {
+    font-size: 11px;
+  }
+
+  .add-section {
+    padding: 10px 14px;
+  }
+
+  .task-list-section {
+    padding: 10px 14px 32px;
+    overflow: visible;
+  }
 }

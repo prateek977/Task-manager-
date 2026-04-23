@@ -82,7 +82,7 @@ function App() {
 
           <div className="sidebar-progress">
             <div className="progress-ring-container">
-              <svg className="progress-ring" width="80" height="80" aria-hidden="true">
+              <svg className="progress-ring" viewBox="0 0 80 80" aria-hidden="true">
                 <circle className="progress-track" cx="40" cy="40" r={RADIUS} />
                 <circle
                   className={`progress-fill ${done === total && total > 0 ? 'all-done' : ''}`}
@@ -120,21 +120,23 @@ function App() {
 
           <nav className="sidebar-nav">
             <p className="sidebar-nav-title">Filter</p>
-            {[
-              { key: 'all',       label: 'All Tasks',       count: total   },
-              { key: 'active',    label: 'Active',          count: pending },
-              { key: 'completed', label: 'Completed',       count: done    },
-            ].map(({ key, label, count }) => (
-              <button
-                key={key}
-                className={`nav-tab ${filter === key ? 'active' : ''}`}
-                onClick={() => setFilter(key)}
-                aria-pressed={filter === key}
-              >
-                {label}
-                <span className="nav-tab-count">{count}</span>
-              </button>
-            ))}
+            <div className="nav-tab-grid">
+              {[
+                { key: 'all',       label: 'All Tasks',  count: total   },
+                { key: 'active',    label: 'Active',     count: pending },
+                { key: 'completed', label: 'Completed',  count: done    },
+              ].map(({ key, label, count }) => (
+                <button
+                  key={key}
+                  className={`nav-tab ${filter === key ? 'active' : ''}`}
+                  onClick={() => setFilter(key)}
+                  aria-pressed={filter === key}
+                >
+                  {label}
+                  <span className="nav-tab-count">{count}</span>
+                </button>
+              ))}
+            </div>
           </nav>
 
           <div className="sidebar-footer">
