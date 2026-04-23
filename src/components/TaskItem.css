@@ -1,0 +1,200 @@
+/* ── Task Row ── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  cursor: default;
+  transition: var(--duration) ease;
+  position: relative;
+  /* Stagger entrance via JS index */
+  animation: task-in 0.2s var(--ease) both;
+}
+
+@keyframes task-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item:hover {
+  background: var(--bg-hover);
+}
+
+.task-item.completed {
+  opacity: 0.55;
+}
+
+.task-item.completed:hover {
+  opacity: 0.75;
+}
+
+/* ── Checkbox ── */
+.checkbox-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.real-checkbox {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration) var(--ease);
+  flex-shrink: 0;
+}
+
+.custom-checkbox:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.real-checkbox:checked+.custom-checkbox {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px var(--success-light), 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+/* SVG check inside */
+.check-svg {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.15s var(--ease);
+}
+
+.real-checkbox:checked+.custom-checkbox .check-svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Task Content ── */
+.task-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-text {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: 1.4;
+  transition: all var(--duration) ease;
+}
+
+.task-text.done {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-tertiary);
+  color: var(--text-tertiary);
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-timestamp {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Completed badge */
+.completed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-light);
+  border: 1px solid var(--success-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ── Edit Input (inline) ── */
+.edit-input {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text-primary);
+  background: var(--bg-active);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-xs);
+  padding: 4px 8px;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* ── Action Buttons (appear on hover) ── */
+.task-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  /* Hidden by default, shown on row hover */
+  opacity: 0;
+  transition: opacity var(--duration) ease;
+}
+
+.task-item:hover .task-actions,
+.task-item.editing .task-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration) ease;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.action-btn:hover {
+  color: var(--text-primary);
+}
+
+.edit-btn:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.save-btn:hover {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.delete-btn:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.cancel-btn:hover {
+  background: var(--bg-active);
+}
